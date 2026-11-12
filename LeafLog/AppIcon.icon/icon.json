@@ -1,0 +1,38 @@
+{
+  "fill" : {
+    "automatic-gradient" : "srgb:0.00000,0.49190,0.21718,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "solid" : "srgb:0.56090,0.97288,0.00622,1.00000"
+          },
+          "image-name" : "leaf.fill.png",
+          "name" : "leaf.fill",
+          "position" : {
+            "scale" : 6.23,
+            "translation-in-points" : [
+              0,
+              -3.115000000000009
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "iOS"
+    ]
+  }
+}
