@@ -13,7 +13,7 @@
 //----------------------------------------------
 // Copyright © 2026 CreaTECH Solutions (Stewart Lynch). All rights reserved.
 
-
+import AppIntents
 import SwiftUI
 import SwiftData
 
@@ -29,6 +29,8 @@ struct LeafLogApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
         SeedData.seedIfNeeded(in: container.mainContext)
+        let store = PlantStore(modelContainer: container)
+        AppDependencyManager.shared.add(dependency: store)
     }
 
     var body: some Scene {
