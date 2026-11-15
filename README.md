@@ -1,6 +1,8 @@
 # LeafLog and Siri App Intents and Spotlight in iOS 27
 
-![AppIcon128](Images/AppIcon128.png) This is the **Starter Project** for the video series on **Siri App Intents and Spotlight in iOS 27.3**
+![AppIcon128](Images/AppIcon128.png) This is the **completed source code** for the video 2nd video (4. xxxxxx in the series on **Siri AI and App Intents with Spotlight in iOS 27.3**
+
+This also serves as the starter project for the 5th video in the series
 
 If you want to support my work, you can - </br>
 
