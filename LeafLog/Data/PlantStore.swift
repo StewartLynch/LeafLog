@@ -13,7 +13,8 @@
 //----------------------------------------------
 // Copyright © 2026 CreaTECH Solutions (Stewart Lynch). All rights reserved.
 
-
+import AppIntents
+import CoreSpotlight
 import Foundation
 import SwiftData
 
@@ -37,6 +38,19 @@ actor PlantStore {
         let descriptor = FetchDescriptor<Room>(sortBy: [SortDescriptor(\.name)])
         return try modelContext.fetch(descriptor).map { room in
             RoomEntity(room)
+        }
+    }
+    
+    func syncSpotlightIndex() async throws {
+        let plants = try allPlants()
+        try await CSSearchableIndex.default().deleteAppEntities(ofType: PlantEntity.self)
+        try await CSSearchableIndex.default().indexAppEntities(plants)
+    }
+    
+    func allPlants() throws -> [PlantEntity] {
+        let descriptor = FetchDescriptor<Plant>(sortBy: [SortDescriptor(\.name)])
+        return try modelContext.fetch(descriptor).map { plant in
+            PlantEntity(plant)
         }
     }
 }

@@ -14,13 +14,14 @@
 // Copyright © 2026 CreaTECH Solutions (Stewart Lynch). All rights reserved.
 
 import AppIntents
+import CoreSpotlight
 import SwiftUI
 import SwiftData
 
 @main
 struct LeafLogApp: App {
     let container: ModelContainer
-
+    let navigation: NavigationModel
     init() {
         let schema = Schema([Room.self, Plant.self, CareLog.self])
         do {
@@ -30,12 +31,31 @@ struct LeafLogApp: App {
         }
         SeedData.seedIfNeeded(in: container.mainContext)
         let store = PlantStore(modelContainer: container)
+        let navigation = NavigationModel()
+        self.navigation = navigation
+        AppDependencyManager.shared.add(dependency: navigation)
         AppDependencyManager.shared.add(dependency: store)
+        Task {
+            do {
+                try await store.syncSpotlightIndex()
+            } catch {
+                print("Could not index plants: \(error)")
+            }
+            
+            for await _ in NotificationCenter.default.notifications(named: ModelContext.didSave) {
+                do {
+                    try await store.syncSpotlightIndex()
+                } catch {
+                    print("Could not index plants: \(error)")
+                }
+            }
+        }
     }
 
     var body: some Scene {
         WindowGroup {
             PlantListView()
+                .environment(navigation)
         }
         .modelContainer(container)
     }

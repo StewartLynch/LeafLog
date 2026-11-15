@@ -19,6 +19,7 @@ import SwiftData
 
 struct PlantListView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(NavigationModel.self) private var navigation
     @Query(sort: \Room.name) private var rooms: [Room]
     @Query(filter: #Predicate<Plant> { $0.room == nil }, sort: \Plant.name)
     private var unassigned: [Plant]
@@ -26,9 +27,10 @@ struct PlantListView: View {
     @State private var showingAddPlant = false
     @State private var showingAddRoom = false
     @State private var newRoomName = ""
+    @State private var path: [Plant] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 ForEach(rooms) { room in
                     Section {
@@ -79,6 +81,14 @@ struct PlantListView: View {
                                            description: Text("Tap + to add your first plant."))
                 }
             }
+        }
+        .onChange(of: navigation.requestedPlantID, initial: true) { _, plantID in
+            guard let plantID else { return }
+            let descriptor = FetchDescriptor<Plant>(predicate: #Predicate { $0.id == plantID})
+            if let plant = try? modelContext.fetch(descriptor).first {
+                path = [plant]
+            }
+            navigation.requestedPlantID = nil
         }
     }
 }
