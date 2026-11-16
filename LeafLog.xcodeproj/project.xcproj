@@ -17,18 +17,6 @@
       "children": [
         {
           "kind": "group",
-          "path": "AppIntents",
-          "children": [
-            { "path": "OpenPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
-          ],
-        }, {
-          "kind": "group",
-          "path": "Navigtion",
-          "children": [
-            { "path": "NavigationModel.swift", "target-membership": [ "LeafLog/compile-sources" ] },
-          ],
-        }, {
-          "kind": "group",
           "path": "Entities",
           "children": [
             { "path": "PlantEntity.swift", "target-membership": [ "LeafLog/compile-sources" ] },
