@@ -20,10 +20,12 @@
           "path": "AppIntents",
           "children": [
             { "path": "OpenPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
+            { "path": "PlantError.swift", "target-membership": [ "LeafLog/compile-sources" ] },
+            { "path": "WaterPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
           ],
         }, {
           "kind": "group",
-          "path": "Navigtion",
+          "path": "Navigation",
           "children": [
             { "path": "NavigationModel.swift", "target-membership": [ "LeafLog/compile-sources" ] },
           ],

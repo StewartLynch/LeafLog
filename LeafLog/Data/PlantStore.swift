@@ -53,4 +53,18 @@ actor PlantStore {
             PlantEntity(plant)
         }
     }
+    
+    func water(plantID: UUID) async throws -> PlantEntity {
+        let container = modelContainer
+        return try await MainActor.run {
+            let context = container.mainContext
+            let descriptor = FetchDescriptor<Plant>(predicate: #Predicate{ $0.id == plantID})
+            guard let plant = try context.fetch(descriptor).first else {
+                throw PlantError.notFound
+            }
+            plant.water(in: context)
+            try context.save()
+            return PlantEntity(plant)
+        }
+    }
 }
