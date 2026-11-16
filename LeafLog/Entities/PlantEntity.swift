@@ -65,6 +65,11 @@ struct PlantEntity: AppEntity, IndexedEntity {
 }
 
 struct PlantEntityQuery: IndexedEntityQuery {
+    
+    func suggestedEntities() async throws -> [PlantEntity] {
+        try await store.allPlants()
+    }
+    
     func reindexEntities(for identifiers: [UUID], indexDescription: CSSearchableIndexDescription) async throws {
         try await CSSearchableIndex.default().indexAppEntities(entities(for: identifiers))
     }
