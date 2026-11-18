@@ -18,11 +18,17 @@ import Foundation
 
 enum PlantError: Error, CustomLocalizedStringResourceConvertible {
     case notFound
+    case invalidInterval
+    case nothingToChange
     
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .notFound:
             "I couldn't find that plant in Leaf Log"
+        case .invalidInterval:
+            "The watering interval has to be at least 1 day"
+        case .nothingToChange:
+            "That schedule doesn't change anything. Give a watering interval, a light level or notes."
         }
     }
 }

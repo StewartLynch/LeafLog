@@ -22,6 +22,7 @@
             { "path": "OpenPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
             { "path": "PlantError.swift", "target-membership": [ "LeafLog/compile-sources" ] },
             { "path": "WaterPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
+            { "path": "SetCareScheduleIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
           ],
         }, {
           "kind": "group",
@@ -35,6 +36,7 @@
           "children": [
             { "path": "PlantEntity.swift", "target-membership": [ "LeafLog/compile-sources" ] },
             { "path": "RoomEntity.swift", "target-membership": [ "LeafLog/compile-sources" ] },
+            { "path": "CareSchedule.swift", "target-membership": [ "LeafLog/compile-sources" ] },
           ],
         }, {
           "kind": "group",

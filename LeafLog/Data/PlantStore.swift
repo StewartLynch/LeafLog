@@ -67,4 +67,20 @@ actor PlantStore {
             return PlantEntity(plant)
         }
     }
+    
+    func updateSchedule(plantID: UUID, schedule: CareSchedule) async throws -> PlantEntity {
+        let container = modelContainer
+        return try await MainActor.run {
+            let context = container.mainContext
+            let descriptor = FetchDescriptor<Plant>(predicate: #Predicate{ $0.id == plantID})
+            guard let plant = try context.fetch(descriptor).first else {
+                throw PlantError.notFound
+            }
+            if let days = schedule.wateringIntervalDays { plant.wateringIntervalDays = days }
+            if let light = schedule.light { plant.light = light }
+            if let notes = schedule.notes { plant.notes = notes }
+            try context.save()
+            return PlantEntity(plant)
+        }
+    }
 }

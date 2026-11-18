@@ -13,14 +13,14 @@
 //----------------------------------------------
 // Copyright © 2026 CreaTECH Solutions (Stewart Lynch). All rights reserved.
 
-
+import AppIntents
 import Foundation
 import SwiftData
 
-enum LightLevel: String, Codable, CaseIterable, Identifiable {
-    case low
-    case medium
-    case bright
+enum LightLevel: String, Codable, CaseIterable, Identifiable, AppEnum {
+    case low = "low"
+    case medium = "medium"
+    case bright = "bright"
 
     var id: String { rawValue }
 
@@ -31,6 +31,12 @@ enum LightLevel: String, Codable, CaseIterable, Identifiable {
         case .bright: "Bright light"
         }
     }
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Light Level"
+    static let caseDisplayRepresentations: [LightLevel : DisplayRepresentation] = [
+        .low: "Low Light",
+        .medium: "Medium Light",
+        .bright: "Bright Light"
+    ]
 }
 
 @Model

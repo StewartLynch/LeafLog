@@ -50,7 +50,10 @@ struct PlantEntity: AppEntity, IndexedEntity {
     @Property(title: "Next Watering", description: "The date the plant is next due for water, in the person's time zone.")
     var nextWateringDate: Date
     
-    @ComputedProperty(title: "Needs Water", description: "Wheter the plant is due for water right now")
+    @Property(title: "Light", description: "How much light the plant gets: low, medium, bright")
+    var light: LightLevel
+    
+    @ComputedProperty(title: "Needs Water", description: "Whether the plant is due for water right now")
     var needsWater: Bool {nextWateringDate <= Date.now}
     
     init(_ plant: Plant) {
@@ -61,6 +64,7 @@ struct PlantEntity: AppEntity, IndexedEntity {
         wateringIntervalDays = plant.wateringIntervalDays
         nextWateringDate = plant.nextWateringDate
         notes = plant.notes
+        light = plant.light
     }
 }
 
