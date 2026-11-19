@@ -1,6 +1,6 @@
 # LeafLog and Siri App Intents and Spotlight in iOS 27
 
-![AppIcon128](Images/AppIcon128.png) This is the **completed source code** for the video 4th video (44. Make Siri Take Action in Your App! App Intents Tools in iOS 27.3) in the series on **Siri AI and App Intents with Spotlight in iOS 27.3**
+![AppIcon128](Images/AppIcon128.png) This is the **completed source code** for the video 4th video (4. Make Siri Take Action in Your App! App Intents Tools in iOS 27.3) in the series on **Siri AI and App Intents with Spotlight in iOS 27.3**
 
 This also serves as the starter project for the 5th video in the series
 
