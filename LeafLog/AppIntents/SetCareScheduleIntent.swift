@@ -25,7 +25,7 @@ struct SetCareScheduleIntent {
     @Parameter(title: "Plant", description: "The plant whose care schedule to change")
     var plant: PlantEntity
     
-    @Parameter(title:"Schedule", description: "The new cre schedule: how often to water in days, how muych light, and notes. Include only what the person asked to change.")
+    @Parameter(title:"Schedule", description: "The new care schedule: how often to water in days, how much light, and notes. Include only what the person asked to change.")
     var schedule: CareSchedule
     
     @Dependency
