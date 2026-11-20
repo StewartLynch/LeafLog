@@ -22,29 +22,33 @@ struct PlantRow: View {
     let plant: Plant
 
     var body: some View {
-        NavigationLink(value: plant) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(plant.name).font(.headline)
-                if plant.needsWater {
-                    Label("Needs water", systemImage: "drop.fill")
-                        .font(.subheadline)
-                        .foregroundStyle(.blue)
-                } else {
-                    Text("Water \(plant.nextWateringDate, format: .relative(presentation: .named))")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        if plant.isDeleted || plant.modelContext == nil {
+            EmptyView()
+        } else {
+            NavigationLink(value: plant) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(plant.name).font(.headline)
+                    if plant.needsWater {
+                        Label("Needs water", systemImage: "drop.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(.blue)
+                    } else {
+                        Text("Water \(plant.nextWateringDate, format: .relative(presentation: .named))")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
-        }
-        .swipeActions(edge: .leading) {
-            Button("Water", systemImage: "drop.fill") {
-                plant.water(in: modelContext)
+            .swipeActions(edge: .leading) {
+                Button("Water", systemImage: "drop.fill") {
+                    plant.water(in: modelContext)
+                }
+                .tint(.blue)
             }
-            .tint(.blue)
-        }
-        .swipeActions(edge: .trailing) {
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                modelContext.delete(plant)
+            .swipeActions(edge: .trailing) {
+                Button("Delete", systemImage: "trash", role: .destructive) {
+                    modelContext.delete(plant)
+                }
             }
         }
     }

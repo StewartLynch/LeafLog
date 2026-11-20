@@ -23,6 +23,7 @@
             { "path": "PlantError.swift", "target-membership": [ "LeafLog/compile-sources" ] },
             { "path": "WaterPlantIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
             { "path": "SetCareScheduleIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
+            { "path": "DeleteAppIntent.swift", "target-membership": [ "LeafLog/compile-sources" ] },
           ],
         }, {
           "kind": "group",

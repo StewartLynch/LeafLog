@@ -83,4 +83,17 @@ actor PlantStore {
             return PlantEntity(plant)
         }
     }
+    
+    func deletePlant(plantID: UUID) async throws {
+        let container = modelContainer
+        try await MainActor.run {
+            let context = container.mainContext
+            let descriptor = FetchDescriptor<Plant>(predicate: #Predicate{ $0.id == plantID})
+            guard let plant = try context.fetch(descriptor).first else {
+                throw PlantError.notFound
+            }
+            context.delete(plant)
+            try context.save()
+        }
+    }
 }

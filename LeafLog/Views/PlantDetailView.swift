@@ -26,43 +26,50 @@ struct PlantDetailView: View {
         plant.logs.sorted { $0.date > $1.date }
     }
 
+    private var isRemoved: Bool {
+        plant.isDeleted || plant.modelContext == nil
+    }
     var body: some View {
         List {
-            Section {
-                LabeledContent("Species", value: plant.species.isEmpty ? "Unknown" : plant.species)
-                LabeledContent("Room", value: plant.room?.name ?? "None")
-                LabeledContent("Light", value: plant.light.label)
-                LabeledContent("Water every", value: "\(plant.wateringIntervalDays) days")
-                if plant.needsWater {
-                    Label("Needs water", systemImage: "drop.fill").foregroundStyle(.blue)
-                } else {
-                    LabeledContent("Next watering") {
-                        Text(plant.nextWateringDate, format: .dateTime.month().day())
+            if isRemoved {
+                ContentUnavailableView("Plant Deleted", systemImage: "leaf")
+            } else {
+                Section {
+                    LabeledContent("Species", value: plant.species.isEmpty ? "Unknown" : plant.species)
+                    LabeledContent("Room", value: plant.room?.name ?? "None")
+                    LabeledContent("Light", value: plant.light.label)
+                    LabeledContent("Water every", value: "\(plant.wateringIntervalDays) days")
+                    if plant.needsWater {
+                        Label("Needs water", systemImage: "drop.fill").foregroundStyle(.blue)
+                    } else {
+                        LabeledContent("Next watering") {
+                            Text(plant.nextWateringDate, format: .dateTime.month().day())
+                        }
                     }
                 }
-            }
 
-            if !plant.notes.isEmpty {
-                Section("Notes") { Text(plant.notes) }
-            }
-
-            Section("Care Log") {
-                if sortedLogs.isEmpty {
-                    Text("No care recorded yet").foregroundStyle(.secondary)
+                if !plant.notes.isEmpty {
+                    Section("Notes") { Text(plant.notes) }
                 }
-                ForEach(sortedLogs) { log in
-                    Label {
-                        Text(log.date, format: .dateTime.month().day().year())
-                    } icon: {
-                        Image(systemName: log.kind.symbolName)
+
+                Section("Care Log") {
+                    if sortedLogs.isEmpty {
+                        Text("No care recorded yet").foregroundStyle(.secondary)
                     }
-                }
-                .onDelete { offsets in
-                    for index in offsets { modelContext.delete(sortedLogs[index]) }
+                    ForEach(sortedLogs) { log in
+                        Label {
+                            Text(log.date, format: .dateTime.month().day().year())
+                        } icon: {
+                            Image(systemName: log.kind.symbolName)
+                        }
+                    }
+                    .onDelete { offsets in
+                        for index in offsets { modelContext.delete(sortedLogs[index]) }
+                    }
                 }
             }
         }
-        .navigationTitle(plant.name)
+        .navigationTitle(isRemoved ? "" : plant.name)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Edit") { showingEdit = true }

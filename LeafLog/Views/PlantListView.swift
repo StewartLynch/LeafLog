@@ -23,7 +23,8 @@ struct PlantListView: View {
     @Query(sort: \Room.name) private var rooms: [Room]
     @Query(filter: #Predicate<Plant> { $0.room == nil }, sort: \Plant.name)
     private var unassigned: [Plant]
-
+    @Query private var allPlants: [Plant]
+    
     @State private var showingAddPlant = false
     @State private var showingAddRoom = false
     @State private var newRoomName = ""
@@ -34,7 +35,7 @@ struct PlantListView: View {
             List {
                 ForEach(rooms) { room in
                     Section {
-                        ForEach(room.plants.sorted { $0.name < $1.name }) { plant in
+                        ForEach(room.plants.filter {!$0.isDeleted && $0.modelContext != nil }.sorted { $0.name < $1.name }) { plant in
                             PlantRow(plant: plant)
                         }
                     } header: {
@@ -89,6 +90,9 @@ struct PlantListView: View {
                 path = [plant]
             }
             navigation.requestedPlantID = nil
+        }
+        .onChange(of: allPlants.count) {
+            path.removeAll{ $0.isDeleted || $0.modelContext == nil }
         }
     }
 }
