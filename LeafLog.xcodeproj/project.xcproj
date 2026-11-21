@@ -67,6 +67,7 @@
         },
         { "path": "AppIcon.icon", "target-membership": [ "LeafLog/resources" ] },
         { "path": "Assets.xcassets", "target-membership": [ "LeafLog/resources" ] },
+        { "path": "Skills.skillsbundle", "target-membership": [ "LeafLog/resources" ] },
         { "path": "Info.plist" },
         { "path": "LeafLogApp.swift", "target-membership": [ "LeafLog/compile-sources" ] },
       ],
