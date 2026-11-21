@@ -70,7 +70,7 @@ struct PlantDetailView: View {
             }
         }
         .navigationTitle(isRemoved ? "" : plant.name)
-        .userActivity("com.createchsol.LeafLog.\(plant.id.uuidString)", isActive: isRemoved, { activity in
+        .userActivity("com.createchsol.LeafLog.\(plant.id.uuidString)", isActive: !isRemoved, { activity in
             activity.appEntityIdentifier = EntityIdentifier(for: PlantEntity.self, identifier: plant.id)
         })
         .toolbar {
