@@ -4,9 +4,7 @@
 
 This also serves as the starter project for the 7th video in the series
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=V-TW9LWtANI
-" target="_blank"><img src="http://img.youtube.com/vi/V-TW9LWtANI/0.jpg" 
-alt="6. Delete SwiftData Records with Siri | App Intents in iOS 27" width="480" height="360" border="1" /></a>
+Full series available now to monthly Ko-Fi Subscribers.  Public release will be January 3, 2027.
 
 If you want to support my work, you can:
 
