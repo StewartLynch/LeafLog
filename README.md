@@ -4,9 +4,7 @@
 
 This also serves as the starter project for the 6th video in the series
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=ysy_EaPeDd4
-" target="_blank"><img src="http://img.youtube.com/vi/ysy_EaPeDd4/0.jpg" 
-alt="5. Build Smarter Siri Actions with Generable Entities in iOS 27" width="480" height="360" border="1" /></a>
+Full series available now to monthly Ko-Fi Subscribers.  Public release will be January 3, 2027. 
 
 If you want to support my work, you can:
 
